@@ -1,5 +1,3 @@
-# New type-checking support for OPA/Rego
-
 ## Problem Statement: 
 Writing policies in Rego is error-prone due to subtle nuances of its semantics and its high-level nature. Rego developers can inadvertently write vacuous policies (for which every input data passes), or inconsistent ones (for which no input passes). This new feature will augment the existing gradual type system in Rego by taking into account the schemas of input and data (base documents). This helps Rego give back more precise warnings to users, and can highlight errors in the code when type checking fails.
 
@@ -10,7 +8,113 @@ This work entails the following steps:
 3. Augmenting Rego with schema annotations on rules to address issue with schemas overloading.
 4. Augmenting OPA type checking to integrate Rego types obtained from JsonSchemas.
 
+Our development branch: https://github.com/aavarghese/opa/tree/schemaSupport
+
+## Ongoing work threads:
+### I. Running OPA with type checking support [TODO]
+1. OPA eval
+2. OPA run (As repl)
+3. OPA run (as --server)
+4. OPA as GO library
+
+What are the different ways of uploading input and data schemas?
+1. REST APIs
+2. Input arguments to `opa eval`, `opa run`
+3. Bundles?
+
+### II. Rule annotation for specifying schema information 
+When a rule is annotated with `@rulesSchema={pathToDataDocuments}`, the schema(s) listed is/are processed and added to the type AST.
+
+Both input and data doc schemas can be specified in the annotation by using appropriate prefixes
+```
+@ruleSchema = input.request:data.schemas.io.k8s.admission.v1.pod
+```
+```
+@ruleSchema = data.XYZ:data.schemas.ABC
+```
+
+Example:
+```
+package kubernetes.admission                                                # line 1
+
+#@rulesSchema=input:data.schemas.admissionreview
+deny[msg] {                                                                 # line 2
+  input.request.kind.kind == "Pod"                                          # line 3
+  image := input.request.object.spec.containers[_].image                    # line 4
+  not startswith(image, "hooli.com/")                                       # line 5
+  msg := sprintf("image '%v' comes from untrusted registry", [image])       # line 6
+}
+```
+
+### III. Envoy use case
+
+Envoy's input schema: https://github.com/aavarghese/opa/blob/schemaSupport/example/envoy/input-schema.json
+
+Application pod from simple tutorial example (https://github.com/open-policy-agent/opa-envoy-plugin/blob/master/quick_start.yaml) was modified to use our built OPA image (with type checking) as sidecar with a `--schema` input argument, where the schema json file is loaded via a volume-mounted ConfigMap.
+
+```        - name: opa-envoy
+          image: avarghese23/opa:0.24.0-envoy-16
+          securityContext:
+            runAsUser: 1111
+          volumeMounts:
+            - readOnly: true
+              mountPath: /policy
+              name: opa-policy
+            - readOnly: true
+              mountPath: /schema
+              name: opa-schema
+            - readOnly: true
+              mountPath: /config
+              name: opa-envoy-config
+          args:
+            - "run"
+            - "--server"
+            - "--config-file=/config/config.yaml"
+            - "--addr=localhost:8181"
+            - "--schema=/schema/input-schema.json"
+            - "--diagnostic-addr=0.0.0.0:8282"
+            - "--ignore=.*"
+            - "/policy/policy.rego"
+```
+```############################################################
+# Example schema to type check the above policy
+############################################################
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: opa-schema
+data:
+  input-schema.json: |
+    {
+    "$schema": "http://json-schema.org/draft-07/schema",
+    "$id": "http://example.com/example.json",
+    "type": "object",
+    "title": "The root schema",
+    "description": "The root schema comprises the entire JSON document.",
+    "properties": {
+        "attributes": {
+...
+```
+
+**TODO:** **"For production deployments, OPA Envoy recommends serving policy Bundles from a remote HTTP server." Hence, we will need to implement type checking support when schemas are part of a Bundle, instead of loading via a volume-mounted ConfigMap.**
+
+### IV. Kubernetes use case [TODO]
+We are using this example: https://github.com/aavarghese/opa/tree/schemaSupport/example/kubernetes
+
+Our goal is to add type checking support for https://github.com/open-policy-agent/gatekeeper
+Gatekeeper's admission review input schema: https://github.com/aavarghese/opa/blob/schemaSupport/example/kubernetes/admission-schema.json (source: ??)
+
+Overloading: @ruleSchema annotation helps take care of this partially. More to say here....[TODP]
+
+### V. Json schema evaluation/compilation
+Open source code being looked into:
+1. https://github.com/xeipuuv/gojsonschema
+
+List of JSON schema features that will be supported/resolved by this work will be documented here, as we learn more: https://github.com/aavarghese/opa/blob/schemaSupport/example/UnderstandingJSONSchema.md
+
 ## References:
 1. Discussion from OPA community:- https://github.com/open-policy-agent/opa/issues/1449
 2. Kubernetes Json Schemas library:- https://github.com/instrumenta/kubernetes-json-schema
 3. Envoy plugin example:- https://github.com/open-policy-agent/opa-envoy-plugin/blob/master/quick_start.yaml
+4. User friendly HTTP client:- https://httpie.io/
+4. Json to Json schema online tool:- https://jsonschema.net/

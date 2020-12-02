@@ -26,6 +26,7 @@ ex:
 `"args": ["eval", "data.envoy.authz.allow", "-i", "example/envoy/input.json", "-d", "example/envoy/policy.rego", "-s", "example/envoy/input-schema.json" ]`
 
 (TODO: Support adding input/data schema files into --bundle)
+
 (TODO: Support uploading `data` schema json files via eval arg)
 
 #### 2.  **OPA run (interactive)** (TODO)
@@ -57,7 +58,7 @@ ex:
 
 ```
 http PUT localhost:8181/v1/data/somedata < pod.json
-http PUT localhost:8181/v1/data/schema/somedata < pod-schema.json
+http PUT localhost:8181/v1/data/schemas/somedata < pod-schema.json
 ```
 
 ##### iii) Wrap `input` schema in the same JSON object as input 

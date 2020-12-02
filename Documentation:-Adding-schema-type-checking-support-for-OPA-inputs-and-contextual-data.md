@@ -15,7 +15,7 @@ Our development branch: https://github.com/aavarghese/opa/tree/schemaSupport
 
 We need to consider schemas for both the `input` object and the `base data` documents, in all of the OPA entry-points below.
 
-1. **OPA eval**
+#### 1. **OPA eval**
 
 Added a new query argument to `eval` to support uploading of a single `input` schema json file 
 (TODO: uploading a directory or zip file of input/data schemas)
@@ -28,7 +28,7 @@ ex:
 (TODO: Support adding input/data schema files into --bundle)
 (TODO: Support uploading `data` schema json files via eval arg)
 
-2.  **OPA run (interactive)** (TODO)
+#### 2.  **OPA run (interactive)** (TODO)
 
 Load `input` schema files into the REPL by passing them on the command line. Need to prefix the filepath for schema.
 
@@ -37,11 +37,11 @@ ex:
 
 (TODO: Support uploading `data` schema json files)
 
-3.  **OPA run (server)**
+#### 3.  **OPA run (server)**
 
 There are three ways of uploading `input/data` schema information when running OPA as a server:
 
-i) Added a new query argument to `run` to support uploading of a single `input` schema json file 
+##### i) Added a new query argument to `run` to support uploading of a single `input` schema json file 
 
 (TODO: uploading a directory or zip file of schemas)
 
@@ -53,14 +53,14 @@ ex:
 `"args": ["run", "--server", "--addr=localhost:8181", "--diagnostic-addr=0.0.0.0:8282", "--ignore=.*", "example/envoy/policy.rego", "--schema=example/envoy/input-schema.json" ] 
 `
 
-ii) Upload `data` schema files using Data REST APIs
+##### ii) Upload `data` schema files using Data REST APIs
 
 ```
 http PUT localhost:8181/v1/data/somedata < pod.json
 http PUT localhost:8181/v1/data/schema/somedata < pod-schema.json
 ```
 
-iii) Wrap `input` schema in the same JSON object as input 
+##### iii) Wrap `input` schema in the same JSON object as input 
 
 ```
 {
@@ -75,13 +75,13 @@ curl localhost:8181/v1/data/envoy/authz/allow -d @v1-data-inputWithSchema.json -
 
 (TODO: Support adding schema files into --bundle)
 
-4. **OPA as GO library** 
+#### 4. **OPA as GO library** 
 
 (TODO) Note: should work as-is after all of above is supported, but needs testing
 
 ### II. Annotations for specifying schema information 
 
-a. **Rule level schema annotation**
+#### a. **Rule level schema annotation**
 
 When a rule is annotated with `@rulesSchema={pathToDataDocuments}`, the schema(s) listed is/are processed and added to the type AST.
 

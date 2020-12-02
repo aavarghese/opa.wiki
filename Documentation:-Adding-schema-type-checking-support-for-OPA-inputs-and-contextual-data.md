@@ -11,43 +11,56 @@ This work entails the following steps:
 Our development branch: https://github.com/aavarghese/opa/tree/schemaSupport
 
 ## Ongoing work threads:
-### I. Running OPA with type checking support 
+### I. Running OPA with type checking support
+
+We need to consider schemas for both the `input` object and the `base data` documents, in all of the OPA entry-points below.
+
 1. **OPA eval**
 
-Added a new query argument to `eval` to support uploading of a single schema json file (TODO: uploading a directory or zip file of schemas)
+Added a new query argument to `eval` to support uploading of a single `input` schema json file 
+(TODO: uploading a directory or zip file of input/data schemas)
 
 `-s, --schema string                                 set schema file path`
 
 ex: 
 `"args": ["eval", "data.envoy.authz.allow", "-i", "example/envoy/input.json", "-d", "example/envoy/policy.rego", "-s", "example/envoy/input-schema.json" ]`
 
-(TODO: Support adding schema files into --bundle)
+(TODO: Support adding input/data schema files into --bundle)
+(TODO: Support uploading `data` schema json files via eval arg)
 
 2.  **OPA run (interactive)** (TODO)
 
-Load data/schema files into the REPL by passing them on the command line. Need to prefix the filepath for schema.
+Load `input` schema files into the REPL by passing them on the command line. Need to prefix the filepath for schema.
 
 ex: 
 `opa run example.rego repl.input:input.json repl.input.schema:input-schema.json`
 
+(TODO: Support uploading `data` schema json files)
+
 3.  **OPA run (server)**
 
-There are three ways of uploading schema information when running OPA as a server:
+There are three ways of uploading `input/data` schema information when running OPA as a server:
 
-i) Added a new query argument to `run` to support uploading of a single schema json file (TODO: uploading a directory or zip file of schemas)
+i) Added a new query argument to `run` to support uploading of a single `input` schema json file 
+
+(TODO: uploading a directory or zip file of schemas)
 
 ```
 -S, --schema string                        set path of schema directory or file
 ```
 
-ii) Upload data schema files using Data REST APIs
+ex: 
+`"args": ["run", "--server", "--addr=localhost:8181", "--diagnostic-addr=0.0.0.0:8282", "--ignore=.*", "example/envoy/policy.rego", "--schema=example/envoy/input-schema.json" ] 
+`
+
+ii) Upload `data` schema files using Data REST APIs
 
 ```
 http PUT localhost:8181/v1/data/somedata < pod.json
 http PUT localhost:8181/v1/data/schema/somedata < pod-schema.json
 ```
 
-iii) Wrap input schema in the same JSON object as input 
+iii) Wrap `input` schema in the same JSON object as input 
 
 ```
 {
@@ -62,12 +75,18 @@ curl localhost:8181/v1/data/envoy/authz/allow -d @v1-data-inputWithSchema.json -
 
 (TODO: Support adding schema files into --bundle)
 
-4. **OPA as GO library** (TODO) Note: should work as-is after all of above is supported, but needs testing
+4. **OPA as GO library** 
 
-### II. Rule annotation for specifying schema information 
+(TODO) Note: should work as-is after all of above is supported, but needs testing
+
+### II. Annotations for specifying schema information 
+
+a. **Rule level schema annotation**
+
 When a rule is annotated with `@rulesSchema={pathToDataDocuments}`, the schema(s) listed is/are processed and added to the type AST.
 
-Both input and data doc schemas can be specified in the annotation by using appropriate prefixes
+Both input and data doc schemas can be specified in the annotation by using appropriate prefixes.
+
 ```
 @ruleSchema = input.request:data.schemas.io.k8s.admission.v1.pod
 ```
@@ -141,22 +160,24 @@ data:
 **TODO:** **"For production deployments, OPA Envoy recommends serving policy Bundles from a remote HTTP server." Hence, we will need to implement type checking support when schemas are part of a Bundle, instead of loading via a volume-mounted ConfigMap.**
 
 ### IV. Kubernetes use case [TODO]
+
 We are using this example: https://github.com/aavarghese/opa/tree/schemaSupport/example/kubernetes
 
 Our goal is to add type checking support for https://github.com/open-policy-agent/gatekeeper
 Gatekeeper's admission review input schema: https://github.com/aavarghese/opa/blob/schemaSupport/example/kubernetes/admission-schema.json (source: ??)
 
-Overloading: @ruleSchema annotation helps take care of this partially. More to say here....[TODP]
+Overloading of K8 resources: @ruleSchema annotation helps take care of this partially. More to say here....[TODO]
 
-### V. Json schema evaluation/compilation
-Open source code being looked into:
+### V. JSON schema evaluation/compilation
+
+Open source code being looked into for compiling JSON schemas and resolving schema properties:
 1. https://github.com/xeipuuv/gojsonschema
 
 List of JSON schema features that will be supported/resolved by this work will be documented here, as we learn more: https://github.com/aavarghese/opa/blob/schemaSupport/example/UnderstandingJSONSchema.md
 
 ## References:
 1. Discussion from OPA community:- https://github.com/open-policy-agent/opa/issues/1449
-2. Kubernetes Json Schemas library:- https://github.com/instrumenta/kubernetes-json-schema
+2. Kubernetes JSON Schemas library:- https://github.com/instrumenta/kubernetes-json-schema
 3. Envoy plugin example:- https://github.com/open-policy-agent/opa-envoy-plugin/blob/master/quick_start.yaml
 4. User friendly HTTP client:- https://httpie.io/
-4. Json to Json schema online tool:- https://jsonschema.net/
+4. JSON to JSON schema online tool:- https://jsonschema.net/

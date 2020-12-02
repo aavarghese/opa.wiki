@@ -11,16 +11,56 @@ This work entails the following steps:
 Our development branch: https://github.com/aavarghese/opa/tree/schemaSupport
 
 ## Ongoing work threads:
-### I. Running OPA with type checking support [TODO]
-1. OPA eval
-2. OPA run (As repl)
-3. OPA run (as --server)
-4. OPA as GO library
+### I. Running OPA with type checking support 
+1. **OPA eval**
 
-What are the different ways of uploading input and data schemas?
-1. REST APIs
-2. Input arguments to `opa eval`, `opa run`
-3. Bundles?
+Added a new query argument to `eval` to support uploading of a single schema json file (TODO: uploading a directory or zip file of schemas)
+
+`-s, --schema string                                 set schema file path`
+
+ex: 
+`"args": ["eval", "data.envoy.authz.allow", "-i", "example/envoy/input.json", "-d", "example/envoy/policy.rego", "-s", "example/envoy/input-schema.json" ]`
+
+(TODO: Support adding schema files into --bundle)
+
+2.  **OPA run (interactive)** (TODO)
+
+Load data/schema files into the REPL by passing them on the command line. Need to prefeix the filepath for schema.
+ex: 
+`opa run example.rego repl.input:input.json repl.input.schema:input-schema.json`
+
+3. OPA run (server)
+
+There are three ways of uploading schema information when running OPA as a server:
+i) Added a new query argument to `run` to support uploading of a single schema json file (TODO: uploading a directory or zip file of schemas)
+
+```
+-S, --schema string                        set path of schema directory or file
+```
+
+ii) Upload data schema files using Data REST APIs
+
+```
+http PUT localhost:8181/v1/data/somedata < pod.json
+http PUT localhost:8181/v1/data/schema/somedata < pod-schema.json
+```
+
+iii) Wrap input schema in the same JSON object as input 
+
+```
+{
+    "input": {<value>},
+    "schema": {<value>}
+}
+```
+
+```
+curl localhost:8181/v1/data/envoy/authz/allow -d @v1-data-inputWithSchema.json -H 'Content-Type: application/json'"
+```
+
+(TODO: Support adding schema files into --bundle)
+
+4. OPA as GO library (TODO) Note: should work as-is after all of above is supported, but needs testing
 
 ### II. Rule annotation for specifying schema information 
 When a rule is annotated with `@rulesSchema={pathToDataDocuments}`, the schema(s) listed is/are processed and added to the type AST.

@@ -25,13 +25,15 @@ ex:
 
 2.  **OPA run (interactive)** (TODO)
 
-Load data/schema files into the REPL by passing them on the command line. Need to prefeix the filepath for schema.
+Load data/schema files into the REPL by passing them on the command line. Need to prefix the filepath for schema.
+
 ex: 
 `opa run example.rego repl.input:input.json repl.input.schema:input-schema.json`
 
-3. **OPA run (server)**
+3.  **OPA run (server)**
 
 There are three ways of uploading schema information when running OPA as a server:
+
 i) Added a new query argument to `run` to support uploading of a single schema json file (TODO: uploading a directory or zip file of schemas)
 
 ```

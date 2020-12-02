@@ -29,7 +29,7 @@ Load data/schema files into the REPL by passing them on the command line. Need t
 ex: 
 `opa run example.rego repl.input:input.json repl.input.schema:input-schema.json`
 
-3. OPA run (server)
+3. **OPA run (server)**
 
 There are three ways of uploading schema information when running OPA as a server:
 i) Added a new query argument to `run` to support uploading of a single schema json file (TODO: uploading a directory or zip file of schemas)
@@ -60,7 +60,7 @@ curl localhost:8181/v1/data/envoy/authz/allow -d @v1-data-inputWithSchema.json -
 
 (TODO: Support adding schema files into --bundle)
 
-4. OPA as GO library (TODO) Note: should work as-is after all of above is supported, but needs testing
+4. **OPA as GO library** (TODO) Note: should work as-is after all of above is supported, but needs testing
 
 ### II. Rule annotation for specifying schema information 
 When a rule is annotated with `@rulesSchema={pathToDataDocuments}`, the schema(s) listed is/are processed and added to the type AST.

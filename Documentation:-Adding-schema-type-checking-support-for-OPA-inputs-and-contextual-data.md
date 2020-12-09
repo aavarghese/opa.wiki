@@ -12,39 +12,21 @@ Our development branch: https://github.com/aavarghese/opa/tree/schemaSupport
 
 ## Usage Scenarios
 
-We support various usage scenarios to accommodate different ways in which users may want to take advantage of this feature. When performing a query, the user always needs to upload input data. So the first scenario is to support uploading a schema together with that input. 
-The simplest way to upload an input schema is to wrap it together in the same JSON file as the input (see [here](#wrap)).
-We also support this by adding an additional flag `-s` to OPA `eval` and `run` (see [OPA eval](#opa-eval) and [OPA run](#opa-run)).
- 
-Another supported usage scenario is to upload schemas as base documents using OPA's Data APIs. The schemas are then like any other base document and can be read from storage during type checking. In this scenario, the user relies on <i>annotations</i> in the Rego code to associate Rego expressions with the corresponding schema. This feature can be used to give a schema to the input, as well as to other data documents (see [here](#annot)).
+We support various usage scenarios to accommodate different ways in which users may want to take advantage of this feature. When performing a query, the user always needs to upload input data. So we support uploading a schema together with that input in several ways. The user can supply a `-s` flag to indicate an input schema when running `opa eval` and `opa run`. 
 
-### <a name="wrap">Wrap input schema in the same JSON object as input</a> 
+Another supported usage scenario is to upload schemas as base documents using OPA's Data APIs. The schemas are then like any other base document and can be read from storage during type checking. In this scenario, the user relies on <i>annotations</i> in the Rego code to associate Rego expressions with the corresponding schema. This feature can be used to give a schema to the input, as well as to other data documents.
 
-The simplest way to upload a schema for input is to wrap it in the same JSON object:
-
-```
-{
-    "input": {<value>},
-    "schema": {<value>}
-}
-```
-
-```
-curl localhost:8181/v1/data/envoy/authz/allow -d @v1-data-inputWithSchema.json -H 'Content-Type: application/json'"
-```
-
-TODO:
-- Support adding schema files into --bundle
+Below is a complete list of all of the usage scenarios.
 
 
-### <a name="opa-eval">OPA eval</a>
+### OPA eval
 
 We added a new query argument to `eval` to support uploading of a single `input` schema json file 
 
 `-s, --schema string                                 set schema file path`
 
-ex: 
-`"args": ["eval", "data.envoy.authz.allow", "-i", "example/envoy/input.json", "-d", "example/envoy/policy.rego", "-s", "example/envoy/input-schema.json" ]`
+Example:
+`opa eval data.envoy.authz.allow -i example/envoy/input.json -d example/envoy/policy.rego -s example/envoy/input-schema.json`
 
 TODO:
 - Uploading a directory or zip file of input/data schemas
@@ -52,19 +34,18 @@ TODO:
 
 
 
-### <a name="opa-run">OPA run</a>
+### OPA run
 
-Load `input` schema files into an OPA server or REPL by passing them on the command line. Need to prefix the filepath for schema.
+We can pass an input schema to the OPA run REPL on the command line. We need to prefix the filepath for schema.
 
-ex: 
+Example:
 `opa run example.rego repl.input:input.json repl.input.schema:input-schema.json`
 
-
-**OPA run (server)**
+#### OPA run (server)
 
 There are three ways of uploading `input/data` schema information when running OPA as a server:
 
-##### i) Added a new query argument to `run` to support uploading of a single `input` schema json file 
+First, we added a new query argument to `run` to support uploading of a single `input` schema json file 
 
 (TODO: uploading a directory or zip file of schemas)
 
@@ -77,14 +58,38 @@ ex:
 `
 
 
+Second, a schema can be wrapped in the same JSON object as the input and uploaded via the OPA Data APIs:
 
-### <a name="annot">Uploading schemas as data documents and schema annotations</a>
+```
+{
+    "input": {<value>},
+    "schema": {<value>}
+}
+```
 
+```
+curl localhost:8181/v1/data/envoy/authz/allow -d @v1-data-inputWithSchema.json -H 'Content-Type: application/json'"
+```
+
+
+
+
+Finally, schemas can be uploaded to the server as data documents via OPA's Data APIs. They are assumed to be under the path `data/schemas`, which can have an arbitrary hierarchy under it. These are used with annotations in the Rego code to indicate what schemas are associated with what Rego expressions (see below).
 
 ```
 http PUT localhost:8181/v1/data/somedata < pod.json
 http PUT localhost:8181/v1/data/schemas/somedata < pod-schema.json
 ```
+
+TODO:
+- Support adding schema files into --bundle
+
+
+
+
+### <a name="annot">Uploading schemas as data documents and schema annotations</a>
+
+
 
 
 When a rule is annotated with `@rulesSchema={pathToDataDocuments}`, the schema(s) listed is/are processed and added to the type AST.

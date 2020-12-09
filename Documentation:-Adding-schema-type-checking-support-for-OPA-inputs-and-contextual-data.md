@@ -29,6 +29,12 @@ Example:
 `opa eval data.envoy.authz.allow -i example/envoy/input.json -d example/envoy/policy.rego -s example/envoy/input-schema.json`
 
 
+We also extended the `data file` argument `-d, --data string                                   set data file(s) or directory path(s)`, to support uploading of `data` schema json files
+
+Example:
+`opa eval data.kubernetes.admission -i example/kubernetes/admission-review.json -d example/kubernetes/pod.rego -d schemas.kubernetes.pod:example/kubernetes/pod-schema.json -d schemas.kubernetes.admission:example/kubernetes/admission-schema.json`
+
+Notice the convention `schemas.` in the data file paths for data schema json files.
 
 ### OPA run
 
@@ -43,8 +49,6 @@ There are three ways of uploading `input/data` schema information when running O
 
 First, we added a new query argument to `run` to support uploading of a single `input` schema json file 
 
-
-
 ```
 -S, --schema string                        set path of schema directory or file
 ```
@@ -54,7 +58,7 @@ Example:
 `
 
 <br>
-Second, a schema can be wrapped in the same JSON object as the input and uploaded via the OPA Data APIs:
+Second, an `input` schema can be wrapped in the same JSON object as the input and uploaded via the OPA Data APIs:
 
 ```
 {
@@ -123,7 +127,7 @@ The above rule annotation indicates that the input has a type derived from the `
 
 ## Implementation
 
-We an open-source JSON schema compiler (https://github.com/xeipuuv/gojsonschema) to resolve JsonSchema and obtain a structure that no longer has references. We then traverse this structure recursively to obtain a Rego Object type. This type is added to the type environment appropriately. The following document lists features of JsonSchema that will need special attention in the future: https://github.com/aavarghese/opa/blob/schemaSupport/example/UnderstandingJSONSchema.md
+We leveraged an open-source JSON schema compiler (https://github.com/xeipuuv/gojsonschema) to resolve JsonSchema and obtain a structure that no longer has references. We then traverse this structure recursively to obtain a Rego Object type. This type is added to the type environment appropriately. The following document lists features of JsonSchema that will need special attention in the future: https://github.com/aavarghese/opa/blob/schemaSupport/example/UnderstandingJSONSchema.md
 
 Notice that the OPA Go library should work as-is but needs testing.
 
@@ -185,7 +189,7 @@ TODO:
 
 ### Kubernetes Gatekeeper
 
-Kubernetes Gatekeeper used an `Admission Review` object as its input, which has a schema that is generic in a way and parametrized by the type of Kubernetes resource being passed in the admission review. The schema for `Admission Review` reflects this by having either a json
+Kubernetes Gatekeeper uses an `Admission Review` object as its input, which has a schema that is generic in a way and parametrized by the type of Kubernetes resource being passed in the admission review. The schema for `Admission Review` reflects this by having either a json
 
 
 

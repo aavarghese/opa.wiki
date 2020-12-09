@@ -3,14 +3,14 @@ We propose to augment Rego's type system to take into account the schemas for in
 
 This work entails the following steps:
 
-1. Augmenting the OPA infrastructure to accept schemas in a variety of use cases.
+1. Augmenting the OPA infrastructure to accept schemas in a variety of usage scenarios.
 2. Transformation of JsonSchema to Rego Object types. JsonSchemas can be complex descriptions with references, definitions, conditionals, disjunction. They need to be resolved before being transformed to Rego types. We leverage an existing open-source code base for schema resolution.
 3. Augmenting Rego with schema annotations on rules to address issue with schemas overloading. This happens when a rule can be applied to inputs having different schemas, or schemas that are parametrized by another schema (e.g. Kubernetes admission review that applies to resources of different types).
 4. Augmenting OPA type checking to integrate Rego types obtained from JsonSchemas.
 
 Our development branch: https://github.com/aavarghese/opa/tree/schemaSupport
 
-## Ongoing work threads:
+## Usage Scenarios
 ### I. Running OPA with type checking support
 
 We need to consider schemas for both the `input` object and the `base data` documents, in all of the OPA entry-points below.

@@ -16,13 +16,30 @@ We support various usage scenarios to accommodate different ways in which users 
 The simplest way to upload an input schema is to wrap it together in the same JSON file as the input (see [here](#wrap)).
 We also support this by adding an additional flag `-s` to OPA `eval` and `run` (see [OPA eval](#opa-eval) and [OPA run](#opa-run)).
  
-Another supported usage scenario is to upload schemas as base documents using OPA's Data APIs. The schemas are then like any other base document and can be read from storage during type checking. In this scenario, the user relies on <i>annotations</i> in the Rego code to associate Rego expressions with the corresponding schema. This feature can be used to give a schema to input, as well as data documents (see [here](#annot)).
+Another supported usage scenario is to upload schemas as base documents using OPA's Data APIs. The schemas are then like any other base document and can be read from storage during type checking. In this scenario, the user relies on <i>annotations</i> in the Rego code to associate Rego expressions with the corresponding schema. This feature can be used to give a schema to the input, as well as to other data documents (see [here](#annot)).
+
+### <a name="wrap">Wrap input schema in the same JSON object as input</a> 
+
+The simplest way to upload a schema for input is to wrap it in the same JSON object:
+
+```
+{
+    "input": {<value>},
+    "schema": {<value>}
+}
+```
+
+```
+curl localhost:8181/v1/data/envoy/authz/allow -d @v1-data-inputWithSchema.json -H 'Content-Type: application/json'"
+```
+
+TODO:
+- Support adding schema files into --bundle
 
 
 ### <a name="opa-eval">OPA eval</a>
 
 We added a new query argument to `eval` to support uploading of a single `input` schema json file 
-
 
 `-s, --schema string                                 set schema file path`
 
@@ -59,20 +76,7 @@ ex:
 `"args": ["run", "--server", "--addr=localhost:8181", "--diagnostic-addr=0.0.0.0:8282", "--ignore=.*", "example/envoy/policy.rego", "--schema=example/envoy/input-schema.json" ] 
 `
 
-### <a name="wrap">Wrap `input` schema in the same JSON object as input</a> 
 
-```
-{
-    "input": {<value>},
-    "schema": {<value>}
-}
-```
-
-```
-curl localhost:8181/v1/data/envoy/authz/allow -d @v1-data-inputWithSchema.json -H 'Content-Type: application/json'"
-```
-
-(TODO: Support adding schema files into --bundle)
 
 ### <a name="annot">Uploading schemas as data documents and schema annotations</a>
 

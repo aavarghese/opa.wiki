@@ -97,11 +97,13 @@ A rule can be annotated with a comment of the form:
 
 An `expression` is of the form `<input|data>.field1. ... .fieldN`
 
+This annotation associates a schema (uploaded as a data document via OPA's Data APIs) with the corresponding expression. So it can be used to give a schema to the input or any data document. The type checker derives a Rego Object type for the schema and an appropriate entry is added to the type environment. This entry is removed upon exit from the rule.
 
-When a rule is annotated with `@rulesSchema={pathToDataDocuments}`, the schema(s) listed is/are processed and added to the type AST.
+The type checker ensures that conflicts in the type environment result in a disjunction, meaning that it first checks if there already exist a type for the head of the expression. If it does not, it add the new type derived from the schema. If it does, it take a disjunction between the old type and the new type.
 
-Both input and data doc schemas can be specified in the annotation by using appropriate prefixes.
+Notice that currently the annotation needs to appear on the line immediately preceding the rule definition.
 
+Examples:
 ```
 @ruleSchema = input.request:data.schemas.io.k8s.admission.v1.pod
 ```
@@ -109,7 +111,6 @@ Both input and data doc schemas can be specified in the annotation by using appr
 @ruleSchema = data.XYZ:data.schemas.ABC
 ```
 
-Example:
 ```
 package kubernetes.admission                                                # line 1
 

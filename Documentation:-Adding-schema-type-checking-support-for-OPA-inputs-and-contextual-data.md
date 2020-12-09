@@ -11,9 +11,11 @@ This work entails the following steps:
 Our development branch: https://github.com/aavarghese/opa/tree/schemaSupport
 
 ## Usage Scenarios
-### I. Running OPA with type checking support
 
-We need to consider schemas for both the `input` object and the `base data` documents, in all of the OPA entry-points below.
+We support various usage scenarios to accommodate different ways in which users may want to take advantage of this feature. When performing a query, the user always needs to upload input data. So the first scenario is to support uploading a schema together with that input. We support this by adding an additional flag `-s` to OPA `eval` and `run` (Sections 1 and 2 below) . We also support wrapping the schema in the same JSON object as input (Section 3).
+
+Another supported usage scenario is to upload schemas as base documents using OPA's Data APIs. The schemas are then like any other base document and can be read from storage during type checking. In this scenario, the user relies on annotations in the Rego code to associate schemas with Rego expresions. This feature can be used to give a schema to input, as well as base data documents (Section 4).
+
 
 #### 1. **OPA eval**
 

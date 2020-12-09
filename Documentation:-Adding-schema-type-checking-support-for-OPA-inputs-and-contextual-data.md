@@ -53,7 +53,7 @@ First, we added a new query argument to `run` to support uploading of a single `
 -S, --schema string                        set path of schema directory or file
 ```
 
-ex: 
+Example:
 `opa run --server --addr=localhost:8181 --diagnostic-addr=0.0.0.0:8282 --ignore=.* example/envoy/policy.rego --schema=example/envoy/input-schema.json 
 `
 
@@ -90,7 +90,12 @@ TODO:
 
 ### Schema Annotations
 
+A rule can be annotated with a comment of the form:
+```
+#@rulesSchema=<expression>:data.schemas.<path-to-schema>,...,<expression>:data.schemas.<path-to-schema>
+```
 
+An `expression` is of the form `<input|data>.field1. ... .fieldN`
 
 
 When a rule is annotated with `@rulesSchema={pathToDataDocuments}`, the schema(s) listed is/are processed and added to the type AST.

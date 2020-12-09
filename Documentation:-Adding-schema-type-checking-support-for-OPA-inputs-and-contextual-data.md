@@ -47,17 +47,17 @@ There are three ways of uploading `input/data` schema information when running O
 
 First, we added a new query argument to `run` to support uploading of a single `input` schema json file 
 
-(TODO: uploading a directory or zip file of schemas)
+
 
 ```
 -S, --schema string                        set path of schema directory or file
 ```
 
 ex: 
-`"args": ["run", "--server", "--addr=localhost:8181", "--diagnostic-addr=0.0.0.0:8282", "--ignore=.*", "example/envoy/policy.rego", "--schema=example/envoy/input-schema.json" ] 
+`opa run --server --addr=localhost:8181 --diagnostic-addr=0.0.0.0:8282 --ignore=.* example/envoy/policy.rego --schema=example/envoy/input-schema.json 
 `
 
-
+<br>
 Second, a schema can be wrapped in the same JSON object as the input and uploaded via the OPA Data APIs:
 
 ```
@@ -72,9 +72,9 @@ curl localhost:8181/v1/data/envoy/authz/allow -d @v1-data-inputWithSchema.json -
 ```
 
 
+<br>
 
-
-Finally, schemas can be uploaded to the server as data documents via OPA's Data APIs. They are assumed to be under the path `data/schemas`, which can have an arbitrary hierarchy under it. These are used with annotations in the Rego code to indicate what schemas are associated with what Rego expressions (see below).
+Finally, schemas can be uploaded to the server as data documents via OPA's Data APIs. They are assumed to be under the path `data/schemas`, which can have an arbitrary hierarchy underneath. The user employs annotations in the Rego code to associate schemas to various Rego expressions (see below). This feature can be used to give a schema to either the input or any data document.
 
 ```
 http PUT localhost:8181/v1/data/somedata < pod.json
@@ -83,11 +83,12 @@ http PUT localhost:8181/v1/data/schemas/somedata < pod-schema.json
 
 TODO:
 - Support adding schema files into --bundle
+- Uploading a directory or zip file of schemas
 
 
 
 
-### <a name="annot">Uploading schemas as data documents and schema annotations</a>
+### Schema Annotations
 
 
 

@@ -1,5 +1,5 @@
 ## Problem Statement: 
-We propose to augment Rego's type system to take into account the schemas for inputs and data documents. This will add precision to type checking and help prevent errors when writing Rego code. It will help users by rejecting erroneous code statically and helps in developer productivity. We adopt JsonSchema as the format for providing schemas.
+We propose to augment Rego's type system to take into account the schemas for inputs and data documents. This will add precision to type checking and help prevent errors when writing Rego code. It will help users by rejecting erroneous code statically and improving developer productivity. We adopt JsonSchema as the format for providing schemas.
 
 This work entails the following steps:
 
@@ -12,12 +12,12 @@ Our development branch: https://github.com/aavarghese/opa/tree/schemaSupport
 
 ## Usage Scenarios
 
-We support various usage scenarios to accommodate different ways in which users may want to take advantage of this feature. When performing a query, the user always needs to upload input data. So the first scenario is to support uploading a schema together with that input. We support this by adding an additional flag `-s` to OPA `eval` and `run` (Sections 1 and 2 below) . We also support wrapping the schema in the same JSON object as input (Section 3).
+We support various usage scenarios to accommodate different ways in which users may want to take advantage of this feature. When performing a query, the user always needs to upload input data. So the first scenario is to support uploading a schema together with that input. We support this by adding an additional flag `-s` to OPA `eval` and `run` (Sections <a name="opa-eval">OPA Eval</a> and 2 below) . We also support wrapping the schema in the same JSON object as input (Section 3).
 
 Another supported usage scenario is to upload schemas as base documents using OPA's Data APIs. The schemas are then like any other base document and can be read from storage during type checking. In this scenario, the user relies on annotations in the Rego code to associate schemas with Rego expresions. This feature can be used to give a schema to input, as well as base data documents (Section 4).
 
 
-### 1. OPA eval
+### OPA eval (#opa-eval)
 
 We added a new query argument to `eval` to support uploading of a single `input` schema json file 
 

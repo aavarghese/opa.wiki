@@ -41,7 +41,7 @@ ex:
 `opa run example.rego repl.input:input.json repl.input.schema:input-schema.json`
 
 
-#### 3.  **OPA run (server)**
+### 3.  **OPA run (server)**
 
 There are three ways of uploading `input/data` schema information when running OPA as a server:
 
@@ -79,11 +79,11 @@ curl localhost:8181/v1/data/envoy/authz/allow -d @v1-data-inputWithSchema.json -
 
 (TODO: Support adding schema files into --bundle)
 
-#### 4. **OPA as GO library** 
+### 4. **OPA as GO library** 
 
 (TODO) Note: should work as-is after all of above is supported, but needs testing
 
-### II. Annotations for specifying schema information 
+## Annotations for specifying schema information 
 
 #### a. **Rule level schema annotation**
 
@@ -111,7 +111,9 @@ deny[msg] {                                                                 # li
 }
 ```
 
-### III. Envoy use case
+## Use Cases
+
+### Envoy
 
 Envoy's input schema: https://github.com/aavarghese/opa/blob/schemaSupport/example/envoy/input-schema.json
 
@@ -163,7 +165,7 @@ data:
 
 **TODO:** **"For production deployments, OPA Envoy recommends serving policy Bundles from a remote HTTP server." Hence, we will need to implement type checking support when schemas are part of a Bundle, instead of loading via a volume-mounted ConfigMap.**
 
-### IV. Kubernetes use case [TODO]
+### Kubernetes Gatekeeper
 
 We are using this example: https://github.com/aavarghese/opa/tree/schemaSupport/example/kubernetes
 

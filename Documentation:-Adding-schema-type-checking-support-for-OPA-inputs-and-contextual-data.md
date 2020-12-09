@@ -17,7 +17,7 @@ We support various usage scenarios to accommodate different ways in which users 
 Another supported usage scenario is to upload schemas as base documents using OPA's Data APIs. The schemas are then like any other base document and can be read from storage during type checking. In this scenario, the user relies on annotations in the Rego code to associate schemas with Rego expresions. This feature can be used to give a schema to input, as well as base data documents (Section 4).
 
 
-### OPA eval (#opa-eval)
+### [OPA eval](#opa-eval)
 
 We added a new query argument to `eval` to support uploading of a single `input` schema json file 
 

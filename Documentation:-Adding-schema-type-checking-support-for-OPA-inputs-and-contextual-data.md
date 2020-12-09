@@ -1,11 +1,11 @@
 ## Problem Statement: 
-Writing policies in Rego is error-prone due to subtle nuances of its semantics and its high-level nature. Rego developers can inadvertently write vacuous policies (for which every input data passes), or inconsistent ones (for which no input passes). This new feature will augment the existing gradual type system in Rego by taking into account the schemas of input and data (base documents). This helps Rego give back more precise warnings to users, and can highlight errors in the code when type checking fails.
+We propose to augment Rego's type system to take into account the schemas for inputs and data documents. This will add precision to type checking and help prevent errors when writing Rego code. It will help users by rejecting erroneous code statically and helps in developer productivity. We adopt JsonSchema as the format for providing schemas.
 
 This work entails the following steps:
 
-1. Augmenting the OPA infrastructure to accept a directory of schemas in various use cases.
-2. Transformation of JsonSchema (the input format for schemas) to Rego types. JsonSchemas can be complex descriptions with references, definitions, conditionals, disjunction. They need to be resolved before being transformed to Rego types. We plan to leverage existing open-source code bases for schema resolution.
-3. Augmenting Rego with schema annotations on rules to address issue with schemas overloading.
+1. Augmenting the OPA infrastructure to accept schemas in a variety of use cases.
+2. Transformation of JsonSchema to Rego Object types. JsonSchemas can be complex descriptions with references, definitions, conditionals, disjunction. They need to be resolved before being transformed to Rego types. We leverage an existing open-source code base for schema resolution.
+3. Augmenting Rego with schema annotations on rules to address issue with schemas overloading. This happens when a rule can be applied to inputs having different schemas, or schemas that are parametrized by another schema (e.g. Kubernetes admission review that applies to resources of different types).
 4. Augmenting OPA type checking to integrate Rego types obtained from JsonSchemas.
 
 Our development branch: https://github.com/aavarghese/opa/tree/schemaSupport

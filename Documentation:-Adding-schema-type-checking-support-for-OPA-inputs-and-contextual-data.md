@@ -33,7 +33,7 @@ TODO:
 
 
 
-### 2.  OPA run
+### <a name="opa-run">OPA run</a>
 
 Load `input` schema files into an OPA server or REPL by passing them on the command line. Need to prefix the filepath for schema.
 
@@ -41,7 +41,7 @@ ex:
 `opa run example.rego repl.input:input.json repl.input.schema:input-schema.json`
 
 
-### 3.  **OPA run (server)**
+**OPA run (server)**
 
 There are three ways of uploading `input/data` schema information when running OPA as a server:
 
@@ -57,14 +57,7 @@ ex:
 `"args": ["run", "--server", "--addr=localhost:8181", "--diagnostic-addr=0.0.0.0:8282", "--ignore=.*", "example/envoy/policy.rego", "--schema=example/envoy/input-schema.json" ] 
 `
 
-##### ii) Upload `data` schema files using Data REST APIs
-
-```
-http PUT localhost:8181/v1/data/somedata < pod.json
-http PUT localhost:8181/v1/data/schemas/somedata < pod-schema.json
-```
-
-##### iii) Wrap `input` schema in the same JSON object as input 
+### <a name="wrap">Wrap `input` schema in the same JSON object as input</a> 
 
 ```
 {
@@ -79,13 +72,14 @@ curl localhost:8181/v1/data/envoy/authz/allow -d @v1-data-inputWithSchema.json -
 
 (TODO: Support adding schema files into --bundle)
 
-### 4. **OPA as GO library** 
+### <a name="upload">Uploading schemas as data documents and schema annotations</a>
 
-(TODO) Note: should work as-is after all of above is supported, but needs testing
 
-## Annotations for specifying schema information 
+```
+http PUT localhost:8181/v1/data/somedata < pod.json
+http PUT localhost:8181/v1/data/schemas/somedata < pod-schema.json
+```
 
-#### a. **Rule level schema annotation**
 
 When a rule is annotated with `@rulesSchema={pathToDataDocuments}`, the schema(s) listed is/are processed and added to the type AST.
 
@@ -110,6 +104,17 @@ deny[msg] {                                                                 # li
   msg := sprintf("image '%v' comes from untrusted registry", [image])       # line 6
 }
 ```
+ 
+
+## Implementation
+
+- OPA Go library: should work as-is after all of above is supported, but needs testing
+- JSON schema evaluation/compilation
+
+Open source code being looked into for compiling JSON schemas and resolving schema properties:
+1. https://github.com/xeipuuv/gojsonschema
+
+List of JSON schema features that will be supported/resolved by this work will be documented here, as we learn more: https://github.com/aavarghese/opa/blob/schemaSupport/example/UnderstandingJSONSchema.md
 
 ## Use Cases
 
@@ -174,12 +179,7 @@ Gatekeeper's admission review input schema: https://github.com/aavarghese/opa/bl
 
 Overloading of K8 resources: @ruleSchema annotation helps take care of this partially. More to say here....[TODO]
 
-### V. JSON schema evaluation/compilation
 
-Open source code being looked into for compiling JSON schemas and resolving schema properties:
-1. https://github.com/xeipuuv/gojsonschema
-
-List of JSON schema features that will be supported/resolved by this work will be documented here, as we learn more: https://github.com/aavarghese/opa/blob/schemaSupport/example/UnderstandingJSONSchema.md
 
 ## References:
 1. Discussion from OPA community:- https://github.com/open-policy-agent/opa/issues/1449

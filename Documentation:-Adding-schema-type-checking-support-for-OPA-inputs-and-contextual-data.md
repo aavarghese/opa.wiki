@@ -112,27 +112,25 @@ Examples:
 ```
 
 ```
-package kubernetes.admission                                                # line 1
+package kubernetes.admission                                                
 
-#@rulesSchema=input:data.schemas.admissionreview
-deny[msg] {                                                                 # line 2
-  input.request.kind.kind == "Pod"                                          # line 3
-  image := input.request.object.spec.containers[_].image                    # line 4
-  not startswith(image, "hooli.com/")                                       # line 5
-  msg := sprintf("image '%v' comes from untrusted registry", [image])       # line 6
+#@rulesSchema=input:data.schemas.kubernetes.admission,input.request.object:data.schemas.kubernetes.pod
+deny[msg] {                                                              
+  input.request.kind.kind == "Pod"                                          
+  image := input.request.object.spec.containers[_].image                    
+  not startswith(image, "hooli.com/")                                       
+  msg := sprintf("image '%v' comes from untrusted registry", [image])       
 }
 ```
  
+The above rule annotation indicates that the input has either and object type derived from the `admission` schema, or that it has a type which is an object with a field `request`, that is itself and object with a field `object` with a type derived from the `pod` schema.
 
 ## Implementation
 
-- OPA Go library: should work as-is after all of above is supported, but needs testing
-- JSON schema evaluation/compilation
+We an open-source JSON schema compiler (https://github.com/xeipuuv/gojsonschema) to resolve JsonSchema and obtain a structure that no longer has references. We then traverse this structure recursively to obtain a Rego Object type. This type is added to the type environment appropriately. The following document lists features of JsonSchema that will need special attention in the future: https://github.com/aavarghese/opa/blob/schemaSupport/example/UnderstandingJSONSchema.md
 
-Open source code being looked into for compiling JSON schemas and resolving schema properties:
-1. https://github.com/xeipuuv/gojsonschema
+Notice that the OPA Go library should work as-is but needs testing.
 
-List of JSON schema features that will be supported/resolved by this work will be documented here, as we learn more: https://github.com/aavarghese/opa/blob/schemaSupport/example/UnderstandingJSONSchema.md
 
 ## Use Cases
 

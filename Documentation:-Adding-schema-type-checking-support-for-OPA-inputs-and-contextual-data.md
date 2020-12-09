@@ -17,19 +17,21 @@ We support various usage scenarios to accommodate different ways in which users 
 Another supported usage scenario is to upload schemas as base documents using OPA's Data APIs. The schemas are then like any other base document and can be read from storage during type checking. In this scenario, the user relies on annotations in the Rego code to associate schemas with Rego expresions. This feature can be used to give a schema to input, as well as base data documents (Section 4).
 
 
-#### 1. **OPA eval**
+### 1. OPA eval
 
-Added a new query argument to `eval` to support uploading of a single `input` schema json file 
-(TODO: uploading a directory or zip file of input/data schemas)
+We added a new query argument to `eval` to support uploading of a single `input` schema json file 
+
 
 `-s, --schema string                                 set schema file path`
 
 ex: 
 `"args": ["eval", "data.envoy.authz.allow", "-i", "example/envoy/input.json", "-d", "example/envoy/policy.rego", "-s", "example/envoy/input-schema.json" ]`
 
-(TODO: Support adding input/data schema files into --bundle)
+TODO:
+- Uploading a directory or zip file of input/data schemas
+- Support adding input/data schema files into --bundle)
 
-(TODO: Support uploading `data` schema json files via eval arg)
+
 
 #### 2.  **OPA run (interactive)** (TODO)
 

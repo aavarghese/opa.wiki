@@ -29,18 +29,17 @@ ex:
 
 TODO:
 - Uploading a directory or zip file of input/data schemas
-- Support adding input/data schema files into --bundle)
+- Support adding input schema files into --bundle
 
 
 
-#### 2.  **OPA run (interactive)** (TODO)
+### 2.  OPA run
 
-Load `input` schema files into the REPL by passing them on the command line. Need to prefix the filepath for schema.
+Load `input` schema files into an OPA server or REPL by passing them on the command line. Need to prefix the filepath for schema.
 
 ex: 
 `opa run example.rego repl.input:input.json repl.input.schema:input-schema.json`
 
-(TODO: Support uploading `data` schema json files)
 
 #### 3.  **OPA run (server)**
 

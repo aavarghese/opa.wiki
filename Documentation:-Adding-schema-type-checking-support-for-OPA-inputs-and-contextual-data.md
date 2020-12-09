@@ -12,9 +12,11 @@ Our development branch: https://github.com/aavarghese/opa/tree/schemaSupport
 
 ## Usage Scenarios
 
-We support various usage scenarios to accommodate different ways in which users may want to take advantage of this feature. When performing a query, the user always needs to upload input data. So the first scenario is to support uploading a schema together with that input. We support this by adding an additional flag `-s` to OPA `eval` and `run` (Sections [OPA Eval](#opa-eval) and 2 below) . We also support wrapping the schema in the same JSON object as input (Section 3).
-
-Another supported usage scenario is to upload schemas as base documents using OPA's Data APIs. The schemas are then like any other base document and can be read from storage during type checking. In this scenario, the user relies on annotations in the Rego code to associate schemas with Rego expresions. This feature can be used to give a schema to input, as well as base data documents (Section 4).
+We support various usage scenarios to accommodate different ways in which users may want to take advantage of this feature. When performing a query, the user always needs to upload input data. So the first scenario is to support uploading a schema together with that input. 
+The simplest way to upload an input schema is to wrap it together in the same JSON file as the input (see [here](#wrap)).
+We also support this by adding an additional flag `-s` to OPA `eval` and `run` (see [OPA eval](#opa-eval) and [OPA run](#opa-run)).
+ 
+Another supported usage scenario is to upload schemas as base documents using OPA's Data APIs. The schemas are then like any other base document and can be read from storage during type checking. In this scenario, the user relies on <i>annotations</i> in the Rego code to associate Rego expressions with the corresponding schema. This feature can be used to give a schema to input, as well as data documents (see [here](#annot)).
 
 
 ### <a name="opa-eval">OPA eval</a>
@@ -72,7 +74,7 @@ curl localhost:8181/v1/data/envoy/authz/allow -d @v1-data-inputWithSchema.json -
 
 (TODO: Support adding schema files into --bundle)
 
-### <a name="upload">Uploading schemas as data documents and schema annotations</a>
+### <a name="annot">Uploading schemas as data documents and schema annotations</a>
 
 
 ```

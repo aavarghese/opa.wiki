@@ -28,10 +28,6 @@ We added a new query argument to `eval` to support uploading of a single `input`
 Example:
 `opa eval data.envoy.authz.allow -i example/envoy/input.json -d example/envoy/policy.rego -s example/envoy/input-schema.json`
 
-TODO:
-- Uploading a directory or zip file of input/data schemas
-- Support adding input schema files into --bundle
-
 
 
 ### OPA run

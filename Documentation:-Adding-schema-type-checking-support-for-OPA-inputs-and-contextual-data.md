@@ -119,7 +119,7 @@ deny[msg] {
 }
 ```
  
-The above rule annotation indicates that the input has either and object type derived from the `admission` schema, or that it has a type which is an object with a field `request`, that is itself and object with a field `object` with a type derived from the `pod` schema.
+The above rule annotation indicates that the input has a type derived from the `admission` schema, and that in addition, `input.request.object` has a type which is derived from the `pod` schema.
 
 ## Implementation
 
@@ -180,16 +180,13 @@ data:
 ...
 ```
 
-**TODO:** **"For production deployments, OPA Envoy recommends serving policy Bundles from a remote HTTP server." Hence, we will need to implement type checking support when schemas are part of a Bundle, instead of loading via a volume-mounted ConfigMap.**
+TODO:
+**"For production deployments, OPA Envoy recommends serving policy Bundles from a remote HTTP server." Hence, we will need to implement type checking support when schemas are part of a Bundle, instead of loading via a volume-mounted ConfigMap.**
 
 ### Kubernetes Gatekeeper
 
-We are using this example: https://github.com/aavarghese/opa/tree/schemaSupport/example/kubernetes
+Kubernetes Gatekeeper used an `Admission Review` object as its input, which has a schema that is generic in a way and parametrized by the type of Kubernetes resource being passed in the admission review. The schema for `Admission Review` reflects this by having either a json
 
-Our goal is to add type checking support for https://github.com/open-policy-agent/gatekeeper
-Gatekeeper's admission review input schema: https://github.com/aavarghese/opa/blob/schemaSupport/example/kubernetes/admission-schema.json (source: ??)
-
-Overloading of K8 resources: @ruleSchema annotation helps take care of this partially. More to say here....[TODO]
 
 
 

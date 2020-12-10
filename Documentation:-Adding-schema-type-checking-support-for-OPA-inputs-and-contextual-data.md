@@ -202,8 +202,8 @@ TODO:
   - Opa eval support for directory of schemas + **Bundle plugin** extension for schemas
   - Support for features of JsonSchema (enum, aditionalProperties, anyOf, etc...)
     - **enum**: extend String type to have an enum. Use during type checking for equality expressions (unification?). Example: p["foo"]{true}, p[input.x]
-    - *additionalProperties*: use Object type dynamic props of type Any
-    - use types.Or for JsonSchema anyOf
+    - **additionalProperties**: use Object type dynamic props of type Any
+    - **anyOf**: use types.Or 
   - Support other types of annotations (global, statement-level)
     - Associates schemas with **virtual documents** (imports, look into OPA’s httpSend plugin)
 - Extend **VS Code** plugin for OPA (under the hood uses opa eval). Takes directory of schema

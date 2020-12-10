@@ -10,6 +10,7 @@ This work entails the following steps:
 
 Our development branch: https://github.com/aavarghese/opa/tree/schemaSupport
 
+
 ## Usage Scenarios
 
 We support various usage scenarios to accommodate different ways in which users may want to take advantage of this feature. When performing a query, the user always needs to upload input data. So we support uploading a schema together with that input in several ways. The user can supply a `-s` flag to indicate an input schema when running `opa eval` and `opa run`. 
@@ -35,6 +36,7 @@ Example:
 `opa eval data.kubernetes.admission -i example/kubernetes/admission-review.json -d example/kubernetes/pod.rego -d schemas.kubernetes.pod:example/kubernetes/pod-schema.json -d schemas.kubernetes.admission:example/kubernetes/admission-schema.json`
 
 Notice the convention `schemas.` in the data file paths for data schema json files.
+
 
 ### OPA run
 
@@ -81,12 +83,6 @@ http PUT localhost:8181/v1/data/somedata < pod.json
 http PUT localhost:8181/v1/data/schemas/somedata < pod-schema.json
 ```
 
-TODO:
-- Support adding schema files into --bundle
-- Uploading a directory or zip file of schemas
-
-
-
 
 ### Schema Annotations
 
@@ -124,6 +120,7 @@ deny[msg] {
 ```
  
 The above rule annotation indicates that the input has a type derived from the `admission` schema, and that in addition, `input.request.object` has a type which is derived from the `pod` schema. The second annotation overrides the type in the first annotation for the path `input.request.object`. Notice that the order of annotations matter for overriding to work correctly.
+
 
 ## Implementation
 
@@ -188,8 +185,7 @@ data:
 ...
 ```
 
-TODO:
-- "For production deployments, OPA Envoy recommends serving policy Bundles from a remote HTTP server." Hence, we will need to implement type checking support when schemas are part of a Bundle, instead of loading via a volume-mounted ConfigMap.
+"For production deployments, OPA Envoy recommends serving policy Bundles from a remote HTTP server." Hence, we will need to implement type checking support when schemas are part of a Bundle, instead of loading via a volume-mounted ConfigMap.
 
 
 ## Future Work
@@ -208,9 +204,6 @@ TODO:
     - Associate schemas with **virtual documents** (imports, look into OPA’s httpSend plugin)
 - Extend **VS Code** plugin for OPA (under the hood uses opa eval). It should take a directory of schemas.
 - Annotation inference (Gatekeeper: use webhook configurations)
-
-
-
 
 
 

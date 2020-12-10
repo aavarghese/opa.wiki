@@ -123,11 +123,15 @@ deny[msg] {
 }
 ```
  
-The above rule annotation indicates that the input has a type derived from the `admission` schema, and that in addition, `input.request.object` has a type which is derived from the `pod` schema. The second annotation overrides the type in the first annotation for the path `input.request.object`.
+The above rule annotation indicates that the input has a type derived from the `admission` schema, and that in addition, `input.request.object` has a type which is derived from the `pod` schema. The second annotation overrides the type in the first annotation for the path `input.request.object`. Notice that the order of annotations matter for overriding to work correctly.
 
 ## Implementation
 
 We leveraged an open-source JSON schema compiler (https://github.com/xeipuuv/gojsonschema) to resolve JsonSchema and obtain a structure that no longer has references. We then traverse this structure recursively to obtain a Rego Object type. This type is added to the type environment appropriately. The following document lists features of JsonSchema that will need special attention in the future: https://github.com/aavarghese/opa/blob/schemaSupport/example/UnderstandingJSONSchema.md
+
+When a JsonSchema has a property with type `object` but no specified properties, we interpret that to be a Rego type `Any`. Otherwise the type system would not allow any fields defined for that property in the Rego code.
+
+When an annotation includes and expression with a path, we look up all the prefixes of that path and look them up in the type environment. If any prefix has an entry in the environment, then we override than entry instead of creating a new entry. This has the effect of overriding previous types corresponding the same path. To enter a type in the environment we use `types.Ref`s to create a key corresponding to that path for the environment and `Put` the Rego Object type obtained from the schema for that key in the environment.
 
 Notice that the OPA Go library should work as-is but needs testing.
 

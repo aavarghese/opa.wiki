@@ -205,7 +205,7 @@ TODO:
     - **additionalProperties**: use Object type dynamic props of type Any
     - **anyOf**: use types.Or 
   - Support other types of annotations (global, statement-level)
-    - Associates schemas with **virtual documents** (imports, look into OPA’s httpSend plugin)
+    - Associate schemas with **virtual documents** (imports, look into OPA’s httpSend plugin)
 - Extend **VS Code** plugin for OPA (under the hood uses opa eval). Takes directory of schema
 - Annotation inference (Gatekeeper: use webhook configurations)
 

@@ -192,6 +192,14 @@ TODO:
 **"For production deployments, OPA Envoy recommends serving policy Bundles from a remote HTTP server." Hence, we will need to implement type checking support when schemas are part of a Bundle, instead of loading via a volume-mounted ConfigMap.**
 
 
+## Future Work
+
+- Write test cases
+- More use cases
+- Support for bundles and uploading zip files for schemas
+- Support for more features of JsonSchema (enum, aditionalProperties, anyOf, etc...)
+- Support other types of annotations (document level, schema disjunction)
+- Annotation inference (Gatekeeper: use webhook configurations)
 
 
 

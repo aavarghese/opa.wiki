@@ -194,11 +194,11 @@ TODO:
 
 ## Future Work
 
-- Write *test cases*
-- Use cases: Terraform OPA https://www.openpolicyagent.org/docs/latest/terraform/ (also see Schematics)
-- Implementation change: Instead of Any for an JSON object type with no properties, we can have a Rego Object with no static properties but having dynamic property.
+- Write **test cases(*
+- Use cases: **Terraform** OPA https://www.openpolicyagent.org/docs/latest/terraform/ (also see Schematics)
+- Implementation change: Instead of Any for an JSON object type with no properties, we can have a Rego Object with no static properties but having **dynamic property**.
 - New Features:
--- Transitivity: What is the scope for a ruleSchema annotation when there is a rule referenced inside the annotated rule? Do schema annotations apply transitively? This would be useful if we have a helper rule called from another rule. We might need unioning of types if the schemas that are in scope are not consistent. This may require more changes to the type checker as it operates bottom up.
+  - **Transitivity**: What is the scope for a ruleSchema annotation when there is a rule referenced inside the annotated rule? Do schema annotations apply transitively? This would be useful if we have a helper rule called from another rule. We might need unioning of types if the schemas that are in scope are not consistent. This may require more changes to the type checker as it operates bottom up.
 -- Opa eval support for directory of schemas + Bundle plugin extension for schemas
 -- Support for features of JsonSchema (enum, aditionalProperties, anyOf, etc...)
 --- enum: extend String type to have an enum. Use during type checking for equality expressions (unification?). Example: p["foo"]{true}, p[input.x]

@@ -206,7 +206,7 @@ TODO:
     - **anyOf**: use types.Or 
   - Support other types of annotations (global, statement-level)
     - Associate schemas with **virtual documents** (imports, look into OPA’s httpSend plugin)
-- Extend **VS Code** plugin for OPA (under the hood uses opa eval). Takes directory of schema
+- Extend **VS Code** plugin for OPA (under the hood uses opa eval). It should take a directory of schemas.
 - Annotation inference (Gatekeeper: use webhook configurations)
 
 

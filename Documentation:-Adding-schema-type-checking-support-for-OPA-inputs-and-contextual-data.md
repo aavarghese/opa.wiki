@@ -194,12 +194,26 @@ TODO:
 
 ## Future Work
 
-- Write test cases
-- More use cases
-- Support for bundles and uploading zip files for schemas
-- Support for more features of JsonSchema (enum, aditionalProperties, anyOf, etc...)
-- Support other types of annotations (document level, schema disjunction)
+- Write *test cases*
+- Use cases: Terraform OPA https://www.openpolicyagent.org/docs/latest/terraform/ (also see Schematics)
+- Implementation change: Instead of Any for an JSON object type with no properties, we can have a Rego Object with no static properties but having dynamic property.
+- New Features:
+-- Transitivity: What is the scope for a ruleSchema annotation when there is a rule referenced inside the annotated rule? Do schema annotations apply transitively? This would be useful if we have a helper rule called from another rule. We might need unioning of types if the schemas that are in scope are not consistent. This may require more changes to the type checker as it operates bottom up.
+-- Opa eval support for directory of schemas + Bundle plugin extension for schemas
+-- Support for features of JsonSchema (enum, aditionalProperties, anyOf, etc...)
+--- enum: extend String type to have an enum. Use during type checking for equality expressions (unification?). Example: p["foo"]{true}, p[input.x]
+--- additionalProperties: use Object type dynamic props of type Any
+--- use types.Or for JsonSchema anyOf
+-- Support other types of annotations (global, statement-level)
+--- Associates schemas with virtual documents (imports, look into OPA’s httpSend plugin)
 - Annotation inference (Gatekeeper: use webhook configurations)
+- Extend Visual Studio plugin for OPA (under the hood uses opa eval). Takes directory of schema
+
+
+
+
+
+
 
 
 

@@ -99,7 +99,7 @@ An `expression` is of the form `<input|data>.field1. ... .fieldN`
 
 This annotation associates a schema (uploaded as a data document via OPA's Data APIs) with the corresponding expression. So it can be used to give a schema to the input or any data document. The type checker derives a Rego Object type for the schema and an appropriate entry is added to the type environment. This entry is removed upon exit from the rule.
 
-The type checker ensures that conflicts in the type environment result in a disjunction, meaning that it first checks if there already exist a type for the head of the expression. If it does not, it add the new type derived from the schema. If it does, it take a disjunction between the old type and the new type.
+Annotations allow overriding when a prefix of an expression has a type in the type environment (see example below).
 
 Notice that currently the annotation needs to appear on the line immediately preceding the rule definition.
 
@@ -123,7 +123,7 @@ deny[msg] {
 }
 ```
  
-The above rule annotation indicates that the input has a type derived from the `admission` schema, and that in addition, `input.request.object` has a type which is derived from the `pod` schema.
+The above rule annotation indicates that the input has a type derived from the `admission` schema, and that in addition, `input.request.object` has a type which is derived from the `pod` schema. The second annotation overrides the type in the first annotation for the path `input.request.object`.
 
 ## Implementation
 
@@ -187,9 +187,6 @@ data:
 TODO:
 **"For production deployments, OPA Envoy recommends serving policy Bundles from a remote HTTP server." Hence, we will need to implement type checking support when schemas are part of a Bundle, instead of loading via a volume-mounted ConfigMap.**
 
-### Kubernetes Gatekeeper
-
-Kubernetes Gatekeeper uses an `Admission Review` object as its input, which has a schema that is generic in a way and parametrized by the type of Kubernetes resource being passed in the admission review. The schema for `Admission Review` reflects this by having either a json
 
 
 

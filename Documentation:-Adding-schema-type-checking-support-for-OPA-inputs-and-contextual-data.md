@@ -27,7 +27,11 @@ We added a new query argument to `eval` to support uploading of a single `input`
 `-s, --schema string                                 set schema file path`
 
 Example:
+Consider the envoy request schema provided at: https://github.com/aavarghese/opa-schema-examples/tree/main/envoy
+
 `opa eval data.envoy.authz.allow -i example/envoy/input.json -d example/envoy/policy.rego -s example/envoy/input-schema.json`
+
+![Schema Demo](https://github.com/aavarghese/opa/blob/4012898966309205bd78f6c8dd2967ca723063f8/docs/content/images/OPATypeChecking_PR3053.gif)
 
 
 We also extended the `data file` argument `-d, --data string                                   set data file(s) or directory path(s)`, to support uploading of `data` schema json files
@@ -36,7 +40,6 @@ Example:
 `opa eval data.kubernetes.admission -i example/kubernetes/admission-review.json -d example/kubernetes/pod.rego -d schemas.kubernetes.pod:example/kubernetes/pod-schema.json -d schemas.kubernetes.admission:example/kubernetes/admission-schema.json`
 
 Notice the convention `schemas.` in the data file paths for data schema json files.
-
 
 ### OPA run
 

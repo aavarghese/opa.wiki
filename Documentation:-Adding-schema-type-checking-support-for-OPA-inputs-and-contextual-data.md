@@ -210,9 +210,6 @@ data:
 
 
 
-
-
-
 ## References:
 1. Discussion from OPA community:- https://github.com/open-policy-agent/opa/issues/1449
 2. Kubernetes JSON Schemas library:- https://github.com/instrumenta/kubernetes-json-schema
